@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #172b4d;
+  --color-navy-900: #0f1c33;
+  --color-navy-800: #172b4d;
+  --color-navy-700: #243b63;
+  --color-navy-600: #314f7a;
+  --color-orange: #f28c28;
+  --color-orange-hover: #e07b18;
+  --color-orange-soft: #fff4e8;
+  --color-steel: #64748b;
+  --color-steel-light: #94a3b8;
+  --color-surface: #ffffff;
+  --color-canvas: #f4f6f8;
+  --color-success: #27865c;
+  --color-success-soft: #e8f5ef;
+  --color-warning: #e8a317;
+  --color-warning-soft: #fff8e6;
+  --color-danger: #dc5555;
+  --color-danger-soft: #fceaea;
+  --color-border: #e2e8f0;
+  --font-sans: "DM Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(23 43 77 / 0.04), 0 4px 12px rgb(23 43 77 / 0.04);
+  --shadow-elevated: 0 8px 24px rgb(23 43 77 / 0.08);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-orange) 28%, white);
+  }
+}
+
+@layer utilities {
+  .card-surface {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.875rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .text-muted {
+    color: var(--color-steel);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.28s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.32s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sidebar collapse transition */
+.sidebar-shell {
+  transition: width 0.22s ease;
+}
+
+/* Custom scrollbar for tables */
+.scroll-thin::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}

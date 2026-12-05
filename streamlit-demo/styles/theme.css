@@ -1,0 +1,305 @@
+:root {
+  --bf-navy: #183153;
+  --bf-amber: #F2A12A;
+  --bf-green: #4E7658;
+  --bf-blue: #39749B;
+  --bf-grey: #F3F6F8;
+  --bf-white: #FFFFFF;
+  --bf-text: #183153;
+  --bf-muted: #5A6B7D;
+  --bf-border: #D6DEE6;
+  --bf-radius: 10px;
+  --bf-shadow: 0 1px 3px rgba(24, 49, 83, 0.08);
+}
+
+/* App background */
+.stApp {
+  background: var(--bf-grey);
+}
+
+/* Hide default Streamlit chrome that fights the branded shell */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* Sidebar — deep navy */
+section[data-testid="stSidebar"] {
+  background: var(--bf-navy) !important;
+  border-right: none;
+}
+
+section[data-testid="stSidebar"] > div {
+  background: var(--bf-navy);
+}
+
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label {
+  color: #E8EEF5 !important;
+}
+
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+  color: #B8C5D4 !important;
+}
+
+/* Sidebar nav buttons */
+section[data-testid="stSidebar"] .stButton > button {
+  width: 100%;
+  justify-content: flex-start;
+  background: transparent;
+  color: #E8EEF5 !important;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.55rem 0.85rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(242, 161, 42, 0.45);
+  color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="baseButton-primary"] {
+  background: rgba(242, 161, 42, 0.22);
+  border: 1px solid var(--bf-amber);
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+/* Main primary actions — construction amber */
+div[data-testid="stMain"] .stButton > button[kind="primary"],
+div[data-testid="stMain"] .stButton > button[data-testid="baseButton-primary"] {
+  background: var(--bf-amber);
+  color: var(--bf-navy);
+  border: 1px solid #D98912;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+div[data-testid="stMain"] .stButton > button[kind="primary"]:hover,
+div[data-testid="stMain"] .stButton > button[data-testid="baseButton-primary"]:hover {
+  background: #E09218;
+  color: var(--bf-navy);
+  border-color: #C47A0E;
+}
+
+div[data-testid="stMain"] .stButton > button[kind="secondary"],
+div[data-testid="stMain"] .stButton > button[data-testid="baseButton-secondary"] {
+  border-radius: 8px;
+  border-color: var(--bf-border);
+  color: var(--bf-navy);
+}
+
+/* Cards */
+.bf-card {
+  background: var(--bf-white);
+  border: 1px solid var(--bf-border);
+  border-radius: var(--bf-radius);
+  box-shadow: var(--bf-shadow);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.bf-card h3,
+.bf-card h4 {
+  margin: 0 0 0.35rem 0;
+  color: var(--bf-navy);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.bf-card p {
+  margin: 0;
+  color: var(--bf-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.bf-metric-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--bf-navy);
+  line-height: 1.2;
+  margin: 0.25rem 0;
+}
+
+.bf-metric-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bf-muted);
+  font-weight: 600;
+}
+
+/* Status badges — color + text label */
+.bf-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.bf-badge-pending {
+  background: #FFF3DF;
+  color: #9A6700;
+  border: 1px solid #F2A12A;
+}
+
+.bf-badge-progress {
+  background: #E6F1F8;
+  color: #275A78;
+  border: 1px solid #39749B;
+}
+
+.bf-badge-completed,
+.bf-badge-pass {
+  background: #E7F0EA;
+  color: #2F4F38;
+  border: 1px solid #4E7658;
+}
+
+.bf-badge-fail {
+  background: #FCEAEA;
+  color: #8B2E2E;
+  border: 1px solid #C45C5C;
+}
+
+.bf-badge-info {
+  background: #EAF3F9;
+  color: #2A5A78;
+  border: 1px solid #39749B;
+}
+
+/* Sample / illustrative banner */
+.bf-sample-banner {
+  background: #EAF3F9;
+  border: 1px solid #B7D0E0;
+  border-left: 4px solid var(--bf-blue);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  color: #275A78;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+/* Page header strip */
+.bf-page-header {
+  background: var(--bf-white);
+  border: 1px solid var(--bf-border);
+  border-radius: var(--bf-radius);
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--bf-shadow);
+}
+
+.bf-page-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--bf-navy);
+  font-weight: 700;
+}
+
+.bf-page-header .bf-subtitle {
+  margin: 0.2rem 0 0 0;
+  color: var(--bf-muted);
+  font-size: 0.9rem;
+}
+
+/* Section title */
+.bf-section-title {
+  color: var(--bf-navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0.4rem 0 0.65rem 0;
+}
+
+/* Activity / log rows */
+.bf-list-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--bf-border);
+  font-size: 0.92rem;
+  color: var(--bf-text);
+}
+
+.bf-list-item:last-child {
+  border-bottom: none;
+}
+
+.bf-muted {
+  color: var(--bf-muted);
+  font-size: 0.85rem;
+}
+
+/* Upload / preview placeholders */
+.bf-placeholder {
+  background: var(--bf-grey);
+  border: 1.5px dashed var(--bf-border);
+  border-radius: var(--bf-radius);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--bf-muted);
+}
+
+.bf-plan-preview {
+  background: linear-gradient(145deg, #E8EEF5 0%, #F3F6F8 55%, #FFFFFF 100%);
+  border: 1px solid var(--bf-border);
+  border-radius: var(--bf-radius);
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bf-navy);
+  font-weight: 600;
+}
+
+/* Demo output panel */
+.bf-demo-output {
+  background: #FFFFFF;
+  border: 1px solid var(--bf-border);
+  border-left: 4px solid var(--bf-amber);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.bf-demo-output strong {
+  color: var(--bf-navy);
+}
+
+/* Progress bar wrapper */
+.bf-progress-wrap {
+  background: #E2E8EE;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.bf-progress-bar {
+  height: 100%;
+  background: var(--bf-green);
+  border-radius: 999px;
+}
+
+/* Tighten main block padding a bit */
+div[data-testid="stMain"] .block-container {
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+/* Dataframes */
+div[data-testid="stDataFrame"] {
+  border: 1px solid var(--bf-border);
+  border-radius: var(--bf-radius);
+  overflow: hidden;
+}
